@@ -79,3 +79,11 @@ COT is public data published weekly by the US CFTC. Expected columns:
 ## License
 
 MIT
+
+## Part of a 3-repo system
+
+Three repos that compose into one research agent:
+
+- **[cftc-cot-mcp](https://github.com/ajstehle2001/cftc-cot-mcp)** (this repo) — CFTC COT positioning as MCP tools.
+- **[sec-graphrag](https://github.com/ajstehle2001/sec-graphrag)** — GraphRAG over SEC filings, exposed as an MCP server.
+- **[langgraph-research-agent](https://github.com/ajstehle2001/langgraph-research-agent)** — a LangGraph agent orchestrating both over MCP.
