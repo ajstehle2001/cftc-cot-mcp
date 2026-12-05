@@ -9,7 +9,11 @@ TABLE = os.environ.get("COT_TABLE", "cot_history_combined")
 if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", TABLE):
     raise ValueError(f"Invalid COT_TABLE name: {TABLE!r}")
 
-mcp = FastMCP("cftc-cot")
+mcp = FastMCP(
+    "cftc-cot",
+    host=os.environ.get("MCP_HOST", "127.0.0.1"),
+    port=int(os.environ.get("MCP_PORT", "8000")),
+)
 
 
 def _conn():
@@ -85,4 +89,4 @@ def cot_positioning_signal(lookback: int = 156) -> dict:
 
 
 if __name__ == "__main__":
-    mcp.run()
+    mcp.run(transport=os.environ.get("MCP_TRANSPORT", "stdio"))
